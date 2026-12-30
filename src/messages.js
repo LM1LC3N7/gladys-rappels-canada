@@ -7,6 +7,7 @@
 
 import { WIDGET_COLORS } from '@gladysassistant/integration-sdk';
 import { LANGUAGES } from './config.js';
+import { dateFormatter } from './dateFormatter.js';
 
 // Short enough for a widget badge (16 characters).
 export const CATEGORY_NAMES = {
@@ -182,7 +183,7 @@ export function formatSourceDay(day, language) {
     return '';
   }
   const [y, m, d] = day.split('-').map(Number);
-  return new Intl.DateTimeFormat(locale(language), {
+  return dateFormatter(locale(language), {
     day: 'numeric',
     month: 'short',
     timeZone: 'UTC',
@@ -191,7 +192,7 @@ export function formatSourceDay(day, language) {
 
 /** A date and a time in the user's time zone (TZ, set by the Gladys supervisor). */
 export function formatDate(time, language) {
-  return new Intl.DateTimeFormat(locale(language), {
+  return dateFormatter(locale(language), {
     day: 'numeric',
     month: 'short',
     hour: '2-digit',
@@ -201,7 +202,7 @@ export function formatDate(time, language) {
 
 /** A time of day, e.g. "18:35". */
 export function formatTime(time, language) {
-  return new Intl.DateTimeFormat(locale(language), {
+  return dateFormatter(locale(language), {
     hour: '2-digit',
     minute: '2-digit',
     hourCycle: 'h23',
@@ -210,7 +211,7 @@ export function formatTime(time, language) {
 
 /** The calendar day of a time in the user's time zone, "2026-10-20". */
 export function localDay(time) {
-  return new Intl.DateTimeFormat('en-CA', {
+  return dateFormatter('en-CA', {
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
